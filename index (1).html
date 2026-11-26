@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Royal Bakery — Luxury Black & Gold</title>
+  <style>
+    :root {
+      --bg: #070709;
+      --surface: #111116;
+      --surface-2: #181820;
+      --gold: #d4af37;
+      --gold-bright: #f2d06b;
+      --gold-dim: rgba(212, 175, 55, 0.14);
+      --text: #f6f4ee;
+      --muted: #9e9a8e;
+      --border: rgba(212, 175, 55, 0.22);
+      --green: #16a34a;
+      --green-bg: rgba(22, 163, 74, 0.16);
+      --red: #dc2626;
+      --red-bg: rgba(220, 38, 38, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+      padding-bottom: 96px;
+      border-left: 1px solid rgba(212, 175, 55, 0.08);
+      border-right: 1px solid rgba(212, 175, 55, 0.08);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(7, 7, 9, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-crown {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #8e6d13);
+      color: #070709;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.4px;
+      color: var(--gold-bright);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pill-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .pill-btn.gold {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .pill-btn.admin {
+      background: linear-gradient(135deg, var(--gold), #a67c14);
+      color: #070709;
+      border: none;
+    }
+
+    .ring-alert-bar {
+      display: none;
+      margin: 10px 12px 0;
+      padding: 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.25), rgba(212, 175, 55, 0.22));
+      border: 1px solid #ef4444;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      animation: pulseAlert 1s infinite alternate;
+    }
+
+    .ring-alert-bar.active {
+      display: flex;
+    }
+
+    @keyframes pulseAlert {
+      from { transform: scale(1); }
+      to { transform: scale(1.01); }
+    }
+
+    .hero {
+      margin: 12px;
+      padding: 16px;
+      border-radius: 18px;
+      background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.22), rgba(17, 17, 22, 0.96));
+      border: 1px solid var(--border);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold-bright);
+      background: var(--gold-dim);
+      padding: 4px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .controls-row {
+      padding: 0 12px;
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+    }
+
+    .cat-strip {
+      display: flex;
+      gap: 8px;
+      padding: 0 12px 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .cat-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cat-chip.active {
+      background: var(--gold);
+      color: #070709;
+      border-color: var(--gold);
+      font-weight: 800;
+    }
+
+    .menu-list {
+      padding: 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .item-badge {
+      display: inline-block;
+      font-size: 10px;
+      color: var(--gold-bright);
+      background: var(--gold-dim);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .item-name {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 3px;
+    }
+
+    .item-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 0 0 6px;
+      line-height: 1.35;
+    }
+
+    .item-price {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .item-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .add-btn {
+      background: linear-gradient(135deg, var(--gold), #b38819);
+      color: #070709;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .qty-box button {
+      width: 28px;
+      height: 30px;
+      color: var(--gold-bright);
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .qty-box span {
+      padding: 0 8px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .floating-cart {
+      position: fixed;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 456px;
+      z-index: 40;
+      background: linear-gradient(135deg, #d4af37, #9e7610);
+      color: #070709;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+      font-weight: 800;
+    }
+
+    .floating-cart.show {
+      display: flex;
+    }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      border-top: 1px solid var(--gold);
+      padding: 16px 14px 28px;
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sheet-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .input, .select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--gold);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold), #ab8015);
+      color: #070709;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      margin-top: 6px;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .card-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .error-msg {
+      color: #f87171;
+      background: var(--red-bg);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .ok-msg {
+      color: #4ade80;
+      background: var(--green-bg);
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .admin-wrap {
+      padding: 12px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      margin-top: 4px;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .admin-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .admin-tab {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .admin-tab.active {
+      background: var(--gold);
+      color: #070709;
+      border-color: var(--gold);
+    }
+
+    .variant-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 6px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .st-Pending { background: rgba(234, 179, 8, 0.2); color: #facc15; }
+    .st-Accepted { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+    .st-Preparing { background: rgba(168, 85, 247, 0.2); color: #c084fc; }
+    .st-Prepared { background: rgba(20, 184, 166, 0.2); color: #2dd4bf; }
+    .st-Out\ for\ Delivery { background: rgba(249, 115, 22, 0.2); color: #fb923c; }
+    .st-Delivered { background: var(--green-bg); color: #4ade80; }
+    .st-Rejected { background: var(--red-bg); color: #f87171; }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="app"></div>
+
+  <div class="backdrop" id="modalBackdrop" onclick="closeModalOnBackdrop(event)">
+    <div class="sheet" id="modalSheet" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "ROYAL_BAKERY_V5_STATE";
+
+    const DEFAULT_STATE = {
+      credVersion: 1,
+      adminCreds: {
+        pin: "1234",
+        id: "admin",
+        password: "maaz@8433"
+      },
+      adminSession: null,
+      customerPhone: null,
+      banner: {
+        tag: "Royal Bakery • Fresh Daily",
+        title: "Midnight Truffle & Artisan Bakes",
+        subtitle: "Earn Loyalty Points on every order (1 Point = ₹1 INR). Secret & public coupons inside."
+      },
+      loyaltyPercent: 10,
+      wallets: {
+        "9876543210": {
+          points: 50,
+          history: [{ note: "Welcome Bonus", delta: 50, time: "Today" }]
+        }
+      },
+      addressesByPhone: {
+        "9876543210": [
+          { id: "addr_1", label: "Home", name: "Customer", line: "Main Market Road, Near Clock Tower", pincode: "246763" }
+        ]
+      },
+      categories: ["All", "Cakes", "Pizza & Savories", "Pastries & Breads"],
+      products: [
+        {
+          id: "p_1",
+          name: "Belgian Truffle Cake",
+          category: "Cakes",
+          desc: "Rich dark chocolate ganache layered with moist sponge.",
+          price: 499,
+          inStock: true,
+          hasVariants: true,
+          variants: [
+            { label: "1 Pound", price: 499 },
+            { label: "2 Pound", price: 949 }
+          ]
+        },
+        {
+          id: "p_2",
+          name: "Wood-Fired Farmhouse Pizza",
+          category: "Pizza & Savories",
+          desc: "Loaded mozzarella, bell peppers, olives & peri-peri drizzle.",
+          price: 179,
+          inStock: true,
+          hasVariants: true,
+          variants: [
+            { label: "Small", price: 179 },
+            { label: "Medium", price: 299 },
+            { label: "Large", price: 429 }
+          ]
+        },
+        {
+          id: "p_3",
+          name: "Butter Croissant",
+          category: "Pastries & Breads",
+          desc: "Flaky laminated French pastry baked golden crisp.",
+          price: 119,
+          inStock: true,
+          hasVariants: false,
+          variants: []
+        }
+      ],
+      coupons: [
+        {
+          id: "c_1",
+          code: "ROYAL15",
+          type: "percent",
+          value: 15,
+          minOrder: 199,
+          isHidden: false,
+          expiresAt: Date.now() + 30 * 86400000
+        },
+        {
+          id: "c_2",
+          code: "VIP50",
+          type: "flat",
+          value: 50,
+          minOrder: 299,
+          isHidden: true,
+          expiresAt: Date.now() + 30 * 86400000
+        }
+      ],
+      cart: [],
+      orders: [],
+      view: "customer",
+      adminTab: "orders",
+      selectedCategory: "All",
+      searchQuery: "",
+      ringMutedForOrderIds: []
+    };
+
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneDefault();
+        const parsed = JSON.parse(raw);
+        const base = cloneDefault();
+        return {
+          ...base,
+          ...parsed,
+          adminCreds: { ...base.adminCreds, ...(parsed.adminCreds || {}) },
+          banner: { ...base.banner, ...(parsed.banner || {}) }
+        };
+      } catch (e) {
+        return cloneDefault();
+      }
+    }
+
+    let state = loadState();
+    let alarmInterval = null;
+    let audioCtx = null;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      checkOrderAlarm();
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY) {
+        state = loadState();
+        enforceAdminSessionVersion();
+        render();
+      }
+    });
+
+    function enforceAdminSessionVersion() {
+      if (state.adminSession && state.adminSession.version !== state.credVersion) {
+        state.adminSession = null;
+        if (state.view === "admin") state.view = "customer";
+        stopAlarm();
+      }
+    }
+
+    function isAdminAuthenticated() {
+      return !!(state.adminSession && state.adminSession.version === state.credVersion);
+    }
+
+    function playBeepTone() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(880, now);
+        osc.frequency.setValueAtTime(1180, now + 0.16);
+        osc.frequency.setValueAtTime(880, now + 0.32);
+
+        gain.gain.setValueAtTime(0.28, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.52);
+
+        if (navigator.vibrate) {
+          navigator.vibrate([300, 150, 300]);
+        }
+      } catch (err) {}
+    }
+
+    function checkOrderAlarm() {
+      const ringingOrders = state.orders.filter(
+        (o) => o.status === "Pending" && !state.ringMutedForOrderIds.includes(o.id)
+      );
+      if (ringingOrders.length > 0 && isAdminAuthenticated()) {
+        if (!alarmInterval) {
+          playBeepTone();
+          alarmInterval = setInterval(playBeepTone, 1600);
+        }
+      } else {
+        stopAlarm();
+      }
+    }
+
+    function stopAlarm() {
+      if (alarmInterval) {
+        clearInterval(alarmInterval);
+        alarmInterval = null;
+      }
+    }
+
+    function muteCurrentRing() {
+      const pendingIds = state.orders.filter((o) => o.status === "Pending").map((o) => o.id);
+      state.ringMutedForOrderIds = Array.from(new Set([...state.ringMutedForOrderIds, ...pendingIds]));
+      stopAlarm();
+      saveState();
+      render();
+    }
+
+    function requestNotificationPermission() {
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission();
+      }
+    }
+
+    function triggerBrowserNotification(title, body) {
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          new Notification(title, { body });
+        } catch (e) {}
+      }
+    }
+
+    function getItemCartQty(productId) {
+      return state.cart
+        .filter((c) => c.productId === productId)
+        .reduce((sum, c) => sum + c.qty, 0);
+    }
+
+    function handleAddClick(productId) {
+      const prod = state.products.find((p) => p.id === productId);
+      if (!prod || !prod.inStock) return;
+      if (prod.hasVariants && Array.isArray(prod.variants) && prod.variants.length > 0) {
+        openVariantModal(prod);
+      } else {
+        addToCartItem(prod, "Standard", prod.price, 1);
+      }
+    }
+
+    function addToCartItem(prod, variantLabel, unitPrice, deltaQty) {
+      const key = `${prod.id}__${variantLabel}`;
+      const existing = state.cart.find((c) => c.key === key);
+      if (existing) {
+        existing.qty += deltaQty;
+        if (existing.qty <= 0) {
+          state.cart = state.cart.filter((c) => c.key !== key);
+        }
+      } else if (deltaQty > 0) {
+        state.cart.push({
+          key,
+          productId: prod.id,
+          name: prod.name,
+          variantLabel,
+          unitPrice: Number(unitPrice),
+          qty: deltaQty
+        });
+      }
+      saveState();
+      render();
+    }
+
+    function adjustSingleProductQty(productId, delta) {
+      const prod = state.products.find((p) => p.id === productId);
+      if (!prod) return;
+      if (prod.hasVariants && prod.variants && prod.variants.length > 0) {
+        const matching = state.cart.filter((c) => c.productId === productId);
+        if (delta > 0) {
+          openVariantModal(prod);
+          return;
+        }
+        if (matching.length > 0) {
+          const last = matching[matching.length - 1];
+          addToCartItem(prod, last.variantLabel, last.unitPrice, -1);
+        }
+      } else {
+        addToCartItem(prod, "Standard", prod.price, delta);
+      }
+    }
+
+    function getCartSubtotal() {
+      return state.cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+    }
+
+    function getCartCount() {
+      return state.cart.reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function getCustomerWalletPoints(phone) {
+      if (!phone) return 0;
+      return state.wallets[phone]?.points || 0;
+    }
+
+    function addWalletPoints(phone, delta, note) {
+      if (!phone || !delta) return;
+      if (!state.wallets[phone]) {
+        state.wallets[phone] = { points: 0, history: [] };
+      }
+      state.wallets[phone].points = Math.max(0, (state.wallets[phone].points || 0) + delta);
+      state.wallets[phone].history.unshift({
+        note,
+        delta,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+    }
+
+    function openModal(html) {
+      document.getElementById("modalSheet").innerHTML = html;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+      document.getElementById("modalSheet").innerHTML = "";
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "modalBackdrop") closeModal();
+    }
+
+    function openVariantModal(prod) {
+      const rows = prod.variants
+        .map(
+          (v, idx) => `
+          <div class="card-box" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <div>
+              <div style="font-weight:700;font-size:14px;">${escapeHtml(v.label)}</div>
+              <div style="color:var(--gold-bright);font-weight:800;font-size:13px;">₹${Number(v.price)}</div>
+            </div>
+            <button class="add-btn" onclick="selectVariantAndAdd('${prod.id}', ${idx})">+ Add</button>
+          </div>`
+        )
+        .join("");
+
+      openModal(`
+        <div class="sheet-head">
+          <div class="sheet-title">${escapeHtml(prod.name)} — Select Size</div>
+          <button class="close-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">Choose option & price:</div>
+        ${rows}
+      `);
+    }
+
+    function selectVariantAndAdd(productId, idx) {
+      const prod = state.products.find((p) => p.id === productId);
+      if (!prod || !prod.variants[idx]) return;
+      const v = prod.variants[idx];
+      addToCartItem(prod, v.label, v.price, 1);
+      closeModal();
+    }
+
+    function openCartSheet() {
+      if (state.cart.length === 0) return;
+      const subtotal = getCartSubtotal();
+      const lines = state.cart
+        .map(
+          (item) => `
+          <div class="card-box" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:700;font-size:13.5px;">${escapeHtml(item.name)}</div>
+              <div style="font-size:11px;color:var(--gold-bright);">${escapeHtml(item.variantLabel)} • ₹${item.unitPrice} each</div>
+            </div>
+            <div class="qty-box">
+              <button onclick="updateCartLine('${item.key}', -1)">−</button>
+              <span>${item.qty}</span>
+              <button onclick="updateCartLine('${item.key}', 1)">+</button>
+            </div>
+            <div style="font-weight:800;font-size:13px;min-width:52px;text-align:right;">₹${item.unitPrice * item.qty}</div>
+          </div>`
+        )
+        .join("");
+
+      openModal(`
+        <div class="sheet-head">
+          <div class="sheet-title">Your Cart (${getCartCount()} pcs)</div>
+          <button class="close-btn" onclick="closeModal()">✕</button>
+        </div>
+        ${lines}
+        <div class="card-box" style="display:flex;justify-content:space-between;font-weight:800;font-size:15px;">
+          <span>Item Total</span>
+          <span style="color:var(--gold-bright);">₹${subtotal}</span>
+        </div>
+        <button class="btn-primary" onclick="proceedToCheckout()">Proceed to Checkout →</button>
+      `);
+    }
+
+    function updateCartLine(key, delta) {
+      const item = state.cart.find((c) => c.key === key);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.cart = state.cart.filter((c) => c.key !== key);
+      }
+      saveState();
+      render();
+      if (state.cart.length === 0) {
+        closeModal();
+      } else {
+        openCartSheet();
+      }
+    }
+
+    let pendingOtpPhone = "";
+    let generatedDemoOtp = "";
+
+    function openCustomerAuthModal(afterLoginCallbackName = null) {
+      pendingOtpPhone = "";
+      generatedDemoOtp = "";
+      openModal(`
+        <div class="sheet-head">
+          <div class="sheet-title">Customer Login (Phone + OTP)</div>
+          <button class="close-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div id="authFeedback"></div>
+        <div class="field">
+          <label>10-Digit Mobile Number</label>
+          <input class="input" id="authPhone" type="tel" maxlength="10" placeholder="e.g. 9876543210" />
+        </div>
+        <button class="btn-primary" onclick="sendDemoOtp('${afterLoginCallbackName || ""}')">Send OTP</button>
+        <div id="otpStepArea" style="display:none;margin-top:12px;">
+          <div class="field">
+            <label>Enter 4-Digit OTP</label>
+            <input class="input" id="authOtpInput" type="number" placeholder="Enter 4-digit OTP" />
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:8px;">
+            <button type="button" class="btn-secondary" style="flex:1;" onclick="autoFillOtp()">Auto-Fill Demo OTP</button>
+            <button type="button" class="btn-primary" style="flex:1;margin-top:0;" onclick="verifyCustomerOtp('${afterLoginCallbackName || ""}')">Verify & Login</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function sendDemoOtp(callbackName) {
+      const phone = (document.getElementById("authPhone")?.value || "").replace(/\D/g, "");
+      if (phone.length !== 10) {
+        document.getElementById("authFeedback").innerHTML = `<div class="error-msg">Enter a valid 10-digit mobile number.</div>`;
+        return;
+      }
+      pendingOtpPhone = phone;
+      generatedDemoOtp = String(Math.floor(1000 + Math.random() * 9000));
+      document.getElementById("otpStepArea").style.display = "block";
+      document.getElementById("authFeedback").innerHTML = `<div class="ok-msg">Demo OTP sent to +91 ${phone}: <b>${generatedDemoOtp}</b></div>`;
+    }
+
+    function autoFillOtp() {
+      const inp = document.getElementById("authOtpInput");
+      if (inp && generatedDemoOtp) inp.value = generatedDemoOtp;
+    }
+
+    function verifyCustomerOtp(callbackName) {
+      const entered = (document.getElementById("authOtpInput")?.value || "").trim();
+      if (!entered || entered !== generatedDemoOtp) {
+        document.getElementById("authFeedback").innerHTML = `<div class="error-msg">Invalid OTP. Tap Auto-Fill Demo OTP or check code.</div>`;
+        return;
+      }
+      state.customerPhone = pendingOtpPhone;
+      if (!state.wallets[pendingOtpPhone]) {
+        state.wallets[pendingOtpPhone] = { points: 25, history: [{ note: "New Member Loyalty", delta: 25, time: "Just now" }] };
+      }
+      if (!state.addressesByPhone[pendingOtpPhone]) {
+        state.addressesByPhone[pendingOtpPhone] = [];
+      }
+      saveState();
+      render();
+      closeModal();
+      if (callbackName === "proceedToCheckout") {
+        proceedToCheckout();
+      }
+    }
+
+    function logoutCustomer() {
+      state.customerPhone = null;
+      saveState();
+      closeModal();
+      render();
+    }
+
+    let checkoutState = {
+      selectedAddressId: null,
+      couponCode: "",
+      appliedCoupon: null,
+      couponMessage: "",
+      loyaltyToRedeem: 0
+    };
+
+    function proceedToCheckout() {
+      if (state.cart.length === 0) return;
+      if (!state.customerPhone) {
+        openCustomerAuthModal("proceedToCheckout");
+        return;
+      }
+
+      const phone = state.customerPhone;
+      const addresses = state.addressesByPhone[phone] || [];
+      if (!checkoutState.selectedAddressId && addresses.length > 0) {
+        checkoutState.selectedAddressId = addresses[0].id;
+      }
+
+      const walletPts = getCustomerWalletPoints(phone);
+      const subtotal = getCartSubtotal();
+      const publicCoupons = state.coupons.filter((c) => !c.isHidden);
+
+      const addressHtml =
+        addresses.length === 0
+          ? `<div class="error-msg">No saved address yet. Add one below (up to 5 addresses).</div>`
+          : addresses
+              .map(
+                (a) => `
+              <div class="card-box" style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;border-color:${
+                  checkoutState.selectedAddressId === a.id ? "var(--gold)" : "var(--border)"
+                };">
+                <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;flex:1;">
+                  <input type="radio" name="addrPick" ${checkoutState.selectedAddressId === a.id ? "checked" : ""} onchange="pickAddress('${a.id}')" />
+                  <div>
+                    <div style="font-weight:800;font-size:13px;">${escapeHtml(a.label)} • ${escapeHtml(a.name)}</div>
+                    <div style="font-size:11.5px;color:var(--muted);">${escapeHtml(a.line)} (${escapeHtml(a.pincode)})</div>
+                  </div>
+                </label>
+                <button class="btn-secondary" style="padding:4px 8px;font-size:10px;" onclick="deleteSavedAddress('${a.id}')">Delete</button>
+              </div>`
+              )
+              .join("");
+
+      const addAddressFormHtml =
+        addresses.length < 5
+          ? `
+          <div class="card-box">
+            <div style="font-weight:800;font-size:12.5px;margin-bottom:8px;color:var(--gold-bright);">Add New Address (${addresses.length}/5 Saved)</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+              <select class="select" id="newAddrLabel">
+                <option value="Home">Home</option>
+                <option value="Work">Work</option>
+                <option value="Hostel">Hostel</option>
+                <option value="Other">Other</option>
+              </select>
+              <input class="input" id="newAddrName" placeholder="Receiver Name" />
+            </div>
+            <div style="display:flex;gap:8px;">
+              <input class="input" style="flex:2;" id="newAddrLine" placeholder="House / Street / Landmark" />
+              <input class="input" style="flex:1;" id="newAddrPin" maxlength="6" placeholder="Pincode" />
+            </div>
+            <button type="button" class="btn-secondary" style="width:100%;margin-top:8px;" onclick="saveNewAddress()">+ Save Address</button>
+          </div>`
+          : `<div style="font-size:11px;color:var(--muted);margin-bottom:10px;">Maximum 5 addresses saved. Delete one to add another.</div>`;
+
+      const publicCouponChips = publicCoupons
+        .map(
+          (c) => `<button type="button" class="cat-chip" onclick="applyCouponCode('${escapeHtml(c.code)}')">${escapeHtml(
+            c.code
+          )} (${c.type === "percent" ? c.value + "% OFF" : "₹" + c.value + " OFF"})</button>`
+        )
+        .join("");
+
+      const discountAmt = computeCouponDiscount(subtotal, checkoutState.appliedCoupon);
+      const afterCoupon = Math.max(0, subtotal - discountAmt);
+      const maxRedeemable = Math.min(walletPts, afterCoupon);
+      const redeemedPts = Math.min(maxRedeemable, Math.max(0, Number(checkoutState.loyaltyToRedeem) || 0));
+      const finalPayable = Math.max(0, afterCoupon - redeemedPts);
+
+      openModal(`
+        <div class="sheet-head">
+          <div class="sheet-title">Checkout • +91 ${escapeHtml(phone)}</div>
+          <button class="close-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div id="checkoutError"></div>
+
+        <div style="font-weight:800;font-size:13px;margin-bottom:6px;">1. Delivery Address</div>
+        ${addressHtml}
+        ${addAddressFormHtml}
+
+        <div style="font-weight:800;font-size:13px;margin:10px 0 6px;">2. Coupon Code (Public or Secret)</div>
+        ${publicCouponChips ? `<div class="cat-strip" style="padding:0 0 8px;">${publicCouponChips}</div>` : ""}
+        <div style="display:flex;gap:8px;margin-bottom:6px;">
+          <input class="input" id="couponInput" value="${escapeHtml(checkoutState.couponCode)}" placeholder="Type coupon code" />
+          <button type="button" class="btn-secondary" onclick="applyCouponFromInput()">Apply</button>
+        </div>
+        ${checkoutState.couponMessage ? `<div style="font-size:11.5px;color:var(--gold-bright);margin-bottom:8px;">${escapeHtml(checkoutState.couponMessage)}</div>` : ""}
+
+        <div class="card-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span style="font-weight:800;font-size:13px;">3. Loyalty Wallet (1 Point = ₹1)</span>
+            <span style="font-size:12px;color:var(--gold-bright);font-weight:800;">Balance: ${walletPts} pts</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input class="input" id="loyaltyInput" type="number" min="0" max="${maxRedeemable}" value="${redeemedPts}" placeholder="Enter points to redeem" oninput="onLoyaltyChange(this.value, ${maxRedeemable})" />
+            <button type="button" class="btn-secondary" onclick="setMaxLoyalty(${maxRedeemable})">Use Max (${maxRedeemable})</button>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px;">
+            <span>Subtotal</span><span>₹${subtotal}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px;color:#4ade80;">
+            <span>Coupon Discount</span><span>−₹${discountAmt}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;color:var(--gold-bright);">
+            <span>Loyalty Redeemed (${redeemedPts} pts)</span><span>−₹${redeemedPts}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:900;border-top:1px solid var(--border);padding-top:8px;">
+            <span>Total Payable</span><span style="color:var(--gold-bright);">₹${finalPayable}</span>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="placeOrder(${subtotal}, ${discountAmt}, ${redeemedPts}, ${finalPayable})">Place Order • ₹${finalPayable}</button>
+      `);
+    }
+
+    function pickAddress(id) {
+      checkoutState.selectedAddressId = id;
+    }
+
+    function saveNewAddress() {
+      const phone = state.customerPhone;
+      if (!phone) return;
+      const list = state.addressesByPhone[phone] || [];
+      if (list.length >= 5) return;
+
+      const label = document.getElementById("newAddrLabel")?.value || "Home";
+      const name = (document.getElementById("newAddrName")?.value || "").trim() || "Customer";
+      const line = (document.getElementById("newAddrLine")?.value || "").trim();
+      const pincode = (document.getElementById("newAddrPin")?.value || "").trim();
+
+      if (!line) {
+        document.getElementById("checkoutError").innerHTML = `<div class="error-msg">Please enter street / landmark address.</div>`;
+        return;
+      }
+
+      const newId = "addr_" + Date.now();
+      list.push({ id: newId, label, name, line, pincode });
+      state.addressesByPhone[phone] = list;
+      checkoutState.selectedAddressId = newId;
+      saveState();
+      proceedToCheckout();
+    }
+
+    function deleteSavedAddress(id) {
+      const phone = state.customerPhone;
+      if (!phone) return;
+      state.addressesByPhone[phone] = (state.addressesByPhone[phone] || []).filter((a) => a.id !== id);
+      if (checkoutState.selectedAddressId === id) {
+        checkoutState.selectedAddressId = state.addressesByPhone[phone][0]?.id || null;
+      }
+      saveState();
+      proceedToCheckout();
+    }
+
+    function applyCouponFromInput() {
+      const code = (document.getElementById("couponInput")?.value || "").trim().toUpperCase();
+      applyCouponCode(code);
+    }
+
+    function applyCouponCode(code) {
+      checkoutState.couponCode = code;
+      const subtotal = getCartSubtotal();
+      if (!code) {
+        checkoutState.appliedCoupon = null;
+        checkoutState.couponMessage = "";
+        proceedToCheckout();
+        return;
+      }
+      const found = state.coupons.find((c) => c.code.toUpperCase() === code);
+      if (!found) {
+        checkoutState.appliedCoupon = null;
+        checkoutState.couponMessage = "Invalid coupon code.";
+      } else if (Date.now() > found.expiresAt) {
+        checkoutState.appliedCoupon = null;
+        checkoutState.couponMessage = "This coupon has expired.";
+      } else if (subtotal < found.minOrder) {
+        checkoutState.appliedCoupon = null;
+        checkoutState.couponMessage = `Minimum order ₹${found.minOrder} required for ${found.code}.`;
+      } else {
+        checkoutState.appliedCoupon = found;
+        checkoutState.couponMessage = `Applied ${found.code}!`;
+      }
+      proceedToCheckout();
+    }
+
+    function computeCouponDiscount(subtotal, coupon) {
+      if (!coupon) return 0;
+      if (Date.now() > coupon.expiresAt || subtotal < coupon.minOrder) return 0;
+      if (coupon.type === "percent") {
+        return Math.floor((subtotal * coupon.value) / 100);
+      }
+      return Math.min(subtotal, Number(coupon.value) || 0);
+    }
+
+    function onLoyaltyChange(val, maxAllowed) {
+      const num = Math.max(0, Math.min(maxAllowed, Math.floor(Number(val) || 0)));
+      checkoutState.loyaltyToRedeem = num;
+      proceedToCheckout();
+    }
+
+    function setMaxLoyalty(maxAllowed) {
+      checkoutState.loyaltyToRedeem = maxAllowed;
+      proceedToCheckout();
+    }
+
+    function placeOrder(subtotal, discountAmt, redeemedPts, finalPayable) {
+      const phone = state.customerPhone;
+      const addresses = state.addressesByPhone[phone] || [];
+      const addr = addresses.find((a) => a.id === checkoutState.selectedAddressId) || addresses[0];
+      if (!addr) {
+        document.getElementById("checkoutError").innerHTML = `<div class="error-msg">Please select or add a delivery address first.</div>`;
+        return;
+      }
+
+      if (redeemedPts > 0) {
+        addWalletPoints(phone, -redeemedPts, "Redeemed on Order");
+      }
+
+      const earnedPoints = Math.floor((finalPayable * (Number(state.loyaltyPercent) || 0)) / 100);
+      if (earnedPoints > 0) {
+        addWalletPoints(phone, earnedPoints, `Earned (${state.loyaltyPercent}% Loyalty)`);
+      }
+
+      const order = {
+        id: "ORD-" + Math.floor(100000 + Math.random() * 900000),
+        customerPhone: phone,
+        address: addr,
+        items: JSON.parse(JSON.stringify(state.cart)),
+        subtotal,
+        discountAmt,
+        redeemedPts,
+        earnedPoints,
+        total: finalPayable,
+        status: "Pending",
+        createdAt: Date.now()
+      };
+
+      state.orders.unshift(order);
+      state.cart = [];
+      checkoutState = {
+        selectedAddressId: addr.id,
+        couponCode: "",
+        appliedCoupon: null,
+        couponMessage: "",
+        loyaltyToRedeem: 0
+      };
+
+      saveState();
+      closeModal();
+      render();
+      triggerBrowserNotification("Royal Bakery — New Order!", `Order ${order.id} for ₹${order.total} received.`);
+      openCustomerOrdersModal(order.id);
+    }
+
+    function openCustomerOrdersModal(highlightId = null) {
+      if (!state.customerPhone) {
+        openCustomerAuthModal();
+        return;
+      }
+      const phone = state.customerPhone;
+      const myOrders = state.orders.filter((o) => o.customerPhone === phone);
+      const wallet = state.wallets[phone] || { points: 0, history: [] };
+
+      const ordersHtml =
+        myOrders.length === 0
+          ? `<div class="card-box" style="color:var(--muted);font-size:12.5px;">No orders placed yet.</div>`
+          : myOrders
+              .map(
+                (o) => `
+              <div class="card-box" style="border-color:${o.id === highlightId ? "var(--gold)" : "var(--border)"};">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <span style="font-weight:800;font-size:13px;">${o.id}</span>
+                  <span class="status-pill st-${o.status.replace(/ /g, "\ ")}">${o.status}</span>
+                </div>
+                <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">
+                  ${o.items.map((i) => `${escapeHtml(i.name)} (${escapeHtml(i.variantLabel)}) ×${i.qty}`).join(", ")}
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;">
+                  <span>Paid: <span style="color:var(--gold-bright);">₹${o.total}</span></span>
+                  <span style="color:#4ade80;font-size:11px;">+${o.earnedPoints} pts</span>
+                </div>
+              </div>`
+              )
+              .join("");
+
+      openModal(`
+        <div class="sheet-head">
+          <div class="sheet-title">+91 ${escapeHtml(phone)} • Wallet: ${wallet.points} pts</div>
+          <button class="close-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-size:12px;color:var(--muted);">Logged in until you log out</span>
+          <button class="btn-secondary" onclick="logoutCustomer()">Logout</button>
+        </div>
+        <div style="font-weight:800;font-size:13.5px;margin-bottom:8px;">My Orders</div>
+        ${ordersHtml}
+      `);
+    }
+
+    function openAdminPinGate() {
+      if (isAdminAuthenticated()) {
+        state.view = "admin";
+        render();
+        return;
+      }
+      openModal(`
+        <div class="sheet-head">
+          <div class="sheet-title">Admin Security — Step 1 of 2 (PIN)</div>
+          <button class="close-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div id="adminGateMsg"></div>
+        <div class="field">
+          <label>Enter 4-Digit Security PIN</label>
+          <input class="input" id="gatePinInput" type="password" maxlength="4" inputmode="numeric" placeholder="••••" />
+        </div>
+        <button class="btn-primary" onclick="verifyGatePin()">Next →</button>
+      `);
+    }
+
+    function verifyGatePin() {
+      const pin = (document.getElementById("gatePinInput")?.value || "").trim();
+      if (pin !== state.adminCreds.pin) {
+        document.getElementById("adminGateMsg").innerHTML = `<div class="error-msg">Incorrect 4-digit PIN.</div>`;
+        return;
+      }
+      openAdminIdPasswordStep();
+    }
+
+    function openAdminIdPasswordStep() {
+      openModal(`
+        <div class="sheet-head">
+          <div class="sheet-title">Admin Security — Step 2 of 2 (ID & Password)</div>
+          <button class="close-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div id="adminCredMsg"></div>
+        <div class="field">
+          <label>Admin ID</label>
+          <input class="input" id="gateAdminId" type="text" placeholder="Enter Admin ID" />
+        </div>
+        <div class="field">
+          <label>Admin Password</label>
+          <input class="input" id="gateAdminPass" type="password" placeholder="Enter Password" />
+        </div>
+        <button class="btn-primary" onclick="verifyGateIdPassword()">Unlock Admin Panel</button>
+      `);
+    }
+
+    function verifyGateIdPassword() {
+      const idVal = (document.getElementById("gateAdminId")?.value || "").trim();
+      const passVal = document.getElementById("gateAdminPass")?.value || "";
+      if (idVal !== state.adminCreds.id || passVal !== state.adminCreds.password) {
+        document.getElementById("adminCredMsg").innerHTML = `<div class="error-msg">Incorrect Admin ID or Password.</div>`;
+        return;
+      }
+      state.adminSession = { version: state.credVersion };
+      state.view = "admin";
+      saveState();
+      closeModal();
+      requestNotificationPermission();
+      render();
+    }
+
+    function setOrderDecision(orderId, decision) {
+      const order = state.orders.find((o) => o.id === orderId);
+      if (!order || order.status !== "Pending") return;
+      if (decision === "reject") {
+        order.status = "Rejected";
+      } else if (decision === "accept") {
+        order.status = "Accepted";
+      }
+      saveState();
+      render();
+    }
+
+    function advanceOrderStep(orderId, nextStatus) {
+      const order = state.orders.find((o) => o.id === orderId);
+      if (!order) return;
+      const allowedFlow = {
+        Accepted: "Preparing",
+        Preparing: "Prepared",
+        Prepared: "Out for Delivery",
+        "Out for Delivery": "Delivered"
+      };
+      if (allowedFlow[order.status] === nextStatus) {
+        order.status = nextStatus;
+        saveState();
+        render();
+      }
+    }
+
+    let draftVariants = [
+      { label: "Small", price: 149 },
+      { label: "Medium", price: 249 },
+      { label: "Large", price: 349 }
+    ];
+
+    function renderVariantDraftRows() {
+      return draftVariants
+        .map(
+          (v, idx) => `
+          <div class="variant-row">
+            <input class="input" style="flex:1.4;" placeholder="Size/Option (e.g. 1 Pound, Medium)" value="${escapeHtml(v.label)}" oninput="draftVariants[${idx}].label = this.value" />
+            <input class="input" style="flex:1;" type="number" placeholder="Rate ₹" value="${v.price}" oninput="draftVariants[${idx}].price = Number(this.value)" />
+            <button type="button" class="btn-red" style="padding:8px 10px;" onclick="removeDraftVariant(${idx})">✕</button>
+          </div>`
+        )
+        .join("");
+    }
+
+    function addDraftVariant() {
+      draftVariants.push({ label: "", price: 0 });
+      render();
+    }
+
+    function removeDraftVariant(idx) {
+      draftVariants.splice(idx, 1);
+      render();
+    }
+
+    function addNewProductFromAdmin() {
+      const name = (document.getElementById("prodName")?.value || "").trim();
+      const cat = (document.getElementById("prodCat")?.value || "Cakes").trim();
+      const desc = (document.getElementById("prodDesc")?.value || "").trim() || "Freshly baked at Royal Bakery.";
+      const basePrice = Number(document.getElementById("prodBasePrice")?.value || 0);
+      const hasVariants = !!document.getElementById("prodHasVariants")?.checked;
+
+      if (!name) return;
+
+      let variants = [];
+      let effectivePrice = basePrice;
+
+      if (hasVariants) {
+        variants = draftVariants
+          .filter((v) => v.label && v.label.trim().length > 0 && Number(v.price) > 0)
+          .map((v) => ({ label: v.label.trim(), price: Number(v.price) }));
+        if (variants.length > 0) {
+          effectivePrice = Math.min(...variants.map((v) => v.price));
+        }
+      }
+
+      state.products.unshift({
+        id: "p_" + Date.now(),
+        name,
+        category: cat,
+        desc,
+        price: effectivePrice || 99,
+        inStock: true,
+        hasVariants: hasVariants && variants.length > 0,
+        variants
+      });
+
+      if (!state.categories.includes(cat)) {
+        state.categories.push(cat);
+      }
+
+      saveState();
+      render();
+    }
+
+    function deleteProduct(id) {
+      state.products = state.products.filter((p) => p.id !== id);
+      saveState();
+      render();
+    }
+
+    function addCouponFromAdmin() {
+      const code = (document.getElementById("cpnCode")?.value || "").trim().toUpperCase();
+      const type = document.getElementById("cpnType")?.value || "percent";
+      const value = Number(document.getElementById("cpnValue")?.value || 0);
+      const minOrder = Number(document.getElementById("cpnMinOrder")?.value || 0);
+      const isHidden = !!document.getElementById("cpnHidden")?.checked;
+      const hoursValid = Number(document.getElementById("cpnHours")?.value || 48);
+
+      if (!code || value <= 0) return;
+
+      state.coupons = state.coupons.filter((c) => c.code.toUpperCase() !== code);
+      state.coupons.unshift({
+        id: "c_" + Date.now(),
+        code,
+        type,
+        value,
+        minOrder,
+        isHidden,
+        expiresAt: Date.now() + hoursValid * 3600 * 1000
+      });
+
+      saveState();
+      render();
+    }
+
+    function changeAdminPin() {
+      const oldPin = (document.getElementById("oldPinInput")?.value || "").trim();
+      const newPin = (document.getElementById("newPinInput")?.value || "").trim();
+      const box = document.getElementById("secFeedback");
+
+      if (oldPin !== state.adminCreds.pin) {
+        box.innerHTML = `<div class="error-msg">Old PIN is incorrect.</div>`;
+        return;
+      }
+      if (!/^\d{4}$/.test(newPin)) {
+        box.innerHTML = `<div class="error-msg">New PIN must be exactly 4 digits.</div>`;
+        return;
+      }
+
+      state.adminCreds.pin = newPin;
+      state.credVersion += 1;
+      state.adminSession = { version: state.credVersion };
+      saveState();
+      render();
+      document.getElementById("secFeedback").innerHTML = `<div class="ok-msg">PIN updated! All other active admin sessions logged out.</div>`;
+    }
+
+    function changeAdminIdPassword() {
+      const oldId = (document.getElementById("oldIdInput")?.value || "").trim();
+      const oldPass = document.getElementById("oldPassInput")?.value || "";
+      const newId = (document.getElementById("newIdInput")?.value || "").trim();
+      const newPass = document.getElementById("newPassInput")?.value || "";
+      const box = document.getElementById("secFeedback");
+
+      if (oldId !== state.adminCreds.id || oldPass !== state.adminCreds.password) {
+        box.innerHTML = `<div class="error-msg">Old Admin ID or Password is incorrect.</div>`;
+        return;
+      }
+      if (!newId || newPass.length < 4) {
+        box.innerHTML = `<div class="error-msg">Enter a valid New ID and Password (min 4 chars).</div>`;
+        return;
+      }
+
+      state.adminCreds.id = newId;
+      state.adminCreds.password = newPass;
+      state.credVersion += 1;
+      state.adminSession = { version: state.credVersion };
+      saveState();
+      render();
+      document.getElementById("secFeedback").innerHTML = `<div class="ok-msg">Admin ID & Password updated! All other sessions logged out.</div>`;
+    }
+
+    function render() {
+      enforceAdminSessionVersion();
+      checkOrderAlarm();
+
+      const app = document.getElementById("app");
+      const walletPts = getCustomerWalletPoints(state.customerPhone);
+      const isAdmin = state.view === "admin" && isAdminAuthenticated();
+
+      let html = `
+        <header class="topbar">
+          <div class="brand">
+            <div class="brand-crown">♛</div>
+            <div>
+              <div class="brand-title">Royal Bakery</div>
+              <div class="brand-sub">${isAdmin ? "Owner Admin Command" : "Black & Gold Kitchen"}</div>
+            </div>
+          </div>
+          <div class="top-actions">
+            ${
+              !isAdmin
+                ? `
+                <button class="pill-btn gold" onclick="openCustomerOrdersModal()">
+                  <span>★ ${walletPts} pts</span>
+                </button>
+                <button class="pill-btn" onclick="${state.customerPhone ? "openCustomerOrdersModal()" : "openCustomerAuthModal()"}">
+                  <span>${state.customerPhone ? "Orders" : "Login"}</span>
+                </button>
+                <button class="pill-btn admin" onclick="openAdminPinGate()">Admin</button>
+              `
+                : `
+                <button class="pill-btn gold" onclick="state.view='customer';render();">Storefront</button>
+                <button class="pill-btn" onclick="state.adminSession=null;state.view='customer';stopAlarm();saveState();render();">Lock</button>
+              `
+            }
+          </div>
+        </header>
+      `;
+
+      if (isAdmin) {
+        html += renderAdminView();
+      } else {
+        html += renderCustomerView();
+      }
+
+      const cartCount = getCartCount();
+      const cartSub = getCartSubtotal();
+      html += `
+        <div class="floating-cart ${!isAdmin && cartCount > 0 ? "show" : ""}" onclick="openCartSheet()">
+          <div>
+            <div style="font-size:11px;opacity:0.85;">${cartCount} ITEM${cartCount > 1 ? "S" : ""} ADDED</div>
+            <div style="font-size:15px;">₹${cartSub}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;background:#070709;color:var(--gold-bright);padding:8px 12px;border-radius:11px;font-size:12px;">
+            <span>View Cart</span>
+            <span>→</span>
+          </div>
+        </div>
+      `;
+
+      app.innerHTML = html;
+    }
+
+    function renderCustomerView() {
+      const catChips = state.categories
+        .map(
+          (c) => `<button class="cat-chip ${state.selectedCategory === c ? "active" : ""}" onclick="state.selectedCategory='${escapeJs(
+            c
+          )}';render();">${escapeHtml(c)}</button>`
+        )
+        .join("");
+
+      const filtered = state.products.filter((p) => {
+        const catMatch = state.selectedCategory === "All" || p.category === state.selectedCategory;
+        const q = state.searchQuery.trim().toLowerCase();
+        const searchMatch =
+          !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return catMatch && searchMatch;
+      });
+
+      const cardsHtml = filtered
+        .map((p) => {
+          const inCartQty = getItemCartQty(p.id);
+          const priceText =
+            p.hasVariants && p.variants && p.variants.length > 0
+              ? `From ₹${Math.min(...p.variants.map((v) => Number(v.price)))}`
+              : `₹${Number(p.price)}`;
+
+          return `
+            <div class="item-card">
+              <div class="item-info">
+                <div class="item-badge">${escapeHtml(p.category)}${p.hasVariants ? " • Sizes/Options" : ""}</div>
+                <h3 class="item-name">${escapeHtml(p.name)}</h3>
+                <p class="item-desc">${escapeHtml(p.desc)}</p>
+                <div class="item-price">${priceText}</div>
+              </div>
+              <div class="item-right">
+                ${
+                  !p.inStock
+                    ? `<span style="font-size:11px;color:#f87171;font-weight:700;">Sold Out</span>`
+                    : inCartQty > 0
+                    ? `
+                      <div class="qty-box">
+                        <button onclick="adjustSingleProductQty('${p.id}', -1)">−</button>
+                        <span>${inCartQty}</span>
+                        <button onclick="adjustSingleProductQty('${p.id}', 1)">+</button>
+                      </div>
+                    `
+                    : `<button class="add-btn" onclick="handleAddClick('${p.id}')">+ Add</button>`
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      return `
+        <section class="hero">
+          <div class="hero-tag">${escapeHtml(state.banner.tag)}</div>
+          <h1>${escapeHtml(state.banner.title)}</h1>
+          <p>${escapeHtml(state.banner.subtitle)}</p>
+        </section>
+
+        <div class="controls-row">
+          <input class="search-input" type="text" value="${escapeHtml(state.searchQuery)}" placeholder="Search cakes, pizza, croissant..." oninput="state.searchQuery=this.value;render();" />
+        </div>
+
+        <div class="cat-strip">${catChips}</div>
+
+        <div class="menu-list">
+          ${cardsHtml || `<div class="card-box" style="text-align:center;color:var(--muted);">No items match your search.</div>`}
+        </div>
+      `;
+    }
+
+    function renderAdminView() {
+      const now = new Date();
+      const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const thirtyDaysAgo = Date.now() - 30 * 86400000;
+
+      const validOrders = state.orders.filter((o) => o.status !== "Rejected");
+      const todayOrders = validOrders.filter((o) => o.createdAt >= startOfToday);
+      const todayRev = todayOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+      const monthRev = validOrders.filter((o) => o.createdAt >= thirtyDaysAgo).reduce((s, o) => s + Number(o.total || 0), 0);
+
+      const pendingCount = state.orders.filter((o) => o.status === "Pending").length;
+      const activeRinging = state.orders.some((o) => o.status === "Pending" && !state.ringMutedForOrderIds.includes(o.id));
+
+      let body = "";
+
+      if (state.adminTab === "orders") {
+        body =
+          state.orders.length === 0
+            ? `<div class="card-box" style="color:var(--muted);">No orders yet. Place a test order from Storefront to see live ring & workflow.</div>`
+            : state.orders
+                .map((o) => {
+                  let actionButtons = "";
+                  if (o.status === "Pending") {
+                    actionButtons = `
+                      <div style="display:flex;gap:8px;margin-top:10px;">
+                        <button class="btn-red" style="flex:1;" onclick="setOrderDecision('${o.id}', 'reject')">Reject</button>
+                        <button class="btn-green" style="flex:1;" onclick="setOrderDecision('${o.id}', 'accept')">Accept</button>
+                      </div>`;
+                  } else if (o.status === "Rejected") {
+                    actionButtons = `<div style="margin-top:8px;font-size:11px;color:#f87171;font-weight:700;">Permanently Rejected (Cannot Accept)</div>`;
+                  } else if (o.status === "Accepted") {
+                    actionButtons = `<button class="btn-primary" onclick="advanceOrderStep('${o.id}', 'Preparing')">Mark Preparing →</button>`;
+                  } else if (o.status === "Preparing") {
+                    actionButtons = `<button class="btn-primary" onclick="advanceOrderStep('${o.id}', 'Prepared')">Mark Prepared →</button>`;
+                  } else if (o.status === "Prepared") {
+                    actionButtons = `<button class="btn-primary" onclick="advanceOrderStep('${o.id}', 'Out for Delivery')">Out for Delivery →</button>`;
+                  } else if (o.status === "Out for Delivery") {
+                    actionButtons = `<button class="btn-green" style="width:100%;margin-top:8px;" onclick="advanceOrderStep('${o.id}', 'Delivered')">Mark Delivered ✓</button>`;
+                  } else if (o.status === "Delivered") {
+                    actionButtons = `<div style="margin-top:8px;font-size:11.5px;color:#4ade80;font-weight:700;">Order Completed & Delivered</div>`;
+                  }
+
+                  return `
+                    <div class="card-box">
+                      <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span style="font-weight:900;font-size:13.5px;">${o.id} • ₹${o.total}</span>
+                        <span class="status-pill st-${o.status.replace(/ /g, "\ ")}">${o.status}</span>
+                      </div>
+                      <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">+91 ${escapeHtml(o.customerPhone)} • ${escapeHtml(o.address.label)}: ${escapeHtml(o.address.line)}</div>
+                      <div style="font-size:12px;margin-top:6px;">${o.items
+                        .map((i) => `${escapeHtml(i.name)} (${escapeHtml(i.variantLabel)}) ×${i.qty}`)
+                        .join(" | ")}</div>
+                      ${actionButtons}
+                    </div>
+                  `;
+                })
+                .join("");
+      } else if (state.adminTab === "inventory") {
+        const prodRows = state.products
+          .map(
+            (p) => `
+            <div class="card-box" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div>
+                <div style="font-weight:800;font-size:13.5px;">${escapeHtml(p.name)} <span class="item-badge">${escapeHtml(p.category)}</span></div>
+                <div style="font-size:11.5px;color:var(--gold-bright);">
+                  ${
+                    p.hasVariants && p.variants.length
+                      ? p.variants.map((v) => `${escapeHtml(v.label)}: ₹${v.price}`).join(" • ")
+                      : `Single Price: ₹${p.price}`
+                  }
+                </div>
+              </div>
+              <button class="btn-red" onclick="deleteProduct('${p.id}')">Delete</button>
+            </div>`
+          )
+          .join("");
+
+        body = `
+          <div class="card-box">
+            <div style="font-weight:800;font-size:14px;color:var(--gold-bright);margin-bottom:8px;">Add Unlimited Product</div>
+            <div class="field">
+              <label>Product Name</label>
+              <input class="input" id="prodName" placeholder="e.g. Peppy Paneer Pizza / Choco Cake" />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div class="field">
+                <label>Category</label>
+                <input class="input" id="prodCat" value="Pizza & Savories" />
+              </div>
+              <div class="field">
+                <label>Base Price (₹)</label>
+                <input class="input" id="prodBasePrice" type="number" value="199" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Description</label>
+              <input class="input" id="prodDesc" placeholder="Short item details" />
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;margin-bottom:8px;cursor:pointer;">
+              <input type="checkbox" id="prodHasVariants" checked onchange="render()" />
+              <span>Enable Size / Option Variants (e.g. Small/Medium/Large or 1 Pound/2 Pound)</span>
+            </label>
+            <div class="card-box" style="padding:10px;">
+              <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">Size / Option Rates:</div>
+              ${renderVariantDraftRows()}
+              <button type="button" class="btn-secondary" style="margin-top:4px;" onclick="addDraftVariant()">+ Add Size / Option Row</button>
+            </div>
+            <button class="btn-primary" onclick="addNewProductFromAdmin()">Save Product to Menu</button>
+          </div>
+          ${prodRows}
+        `;
+      } else if (state.adminTab === "coupons") {
+        const listHtml = state.coupons
+          .map((c) => {
+            const expired = Date.now() > c.expiresAt;
+            return `
+              <div class="card-box" style="display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div style="font-weight:900;font-size:13.5px;color:var(--gold-bright);">${escapeHtml(c.code)}</div>
+                  <div style="font-size:11.5px;color:var(--muted);">
+                    ${c.type === "percent" ? c.value + "% OFF" : "₹" + c.value + " OFF"} • Min ₹${c.minOrder} • ${
+              c.isHidden ? "Hidden (Secret)" : "Public (Shown)"
+            }
+                  </div>
+                  <div style="font-size:10.5px;color:${expired ? "#f87171" : "#4ade80"};">${
+              expired ? "Expired" : "Expires: " + new Date(c.expiresAt).toLocaleString()
+            }</div>
+                </div>
+                <button class="btn-red" onclick="state.coupons=state.coupons.filter(x=>x.id!=='${c.id}');saveState();render();">Delete</button>
+              </div>`;
+          })
+          .join("");
+
+        body = `
+          <div class="card-box">
+            <div style="font-weight:800;font-size:14px;color:var(--gold-bright);margin-bottom:8px;">Create Coupon (Public / Hidden + Expiry)</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div class="field"><label>Code</label><input class="input" id="cpnCode" placeholder="ROYAL20" /></div>
+              <div class="field">
+                <label>Discount Type</label>
+                <select class="select" id="cpnType">
+                  <option value="percent">Percentage (%)</option>
+                  <option value="flat">Flat Amount (₹)</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+              <div class="field"><label>Value</label><input class="input" id="cpnValue" type="number" value="20" /></div>
+              <div class="field"><label>Min Order ₹</label><input class="input" id="cpnMinOrder" type="number" value="199" /></div>
+              <div class="field"><label>Valid (Hours)</label><input class="input" id="cpnHours" type="number" value="48" /></div>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;margin-bottom:8px;cursor:pointer;">
+              <input type="checkbox" id="cpnHidden" />
+              <span>Hide Coupon from Customer Offer List (Only works when typed manually)</span>
+            </label>
+            <button class="btn-primary" onclick="addCouponFromAdmin()">Add Coupon</button>
+          </div>
+          ${listHtml}
+        `;
+      } else if (state.adminTab === "loyalty") {
+        body = `
+          <div class="card-box">
+            <div style="font-weight:800;font-size:14px;color:var(--gold-bright);margin-bottom:8px;">Loyalty & Banner Settings (1 Point = ₹1)</div>
+            <div class="field">
+              <label>Loyalty Cashback % on Order Amount</label>
+              <input class="input" id="loyPct" type="number" value="${state.loyaltyPercent}" />
+            </div>
+            <div class="field">
+              <label>Hero Banner Headline</label>
+              <input class="input" id="banTitle" value="${escapeHtml(state.banner.title)}" />
+            </div>
+            <div class="field">
+              <label>Hero Banner Subtitle</label>
+              <input class="input" id="banSub" value="${escapeHtml(state.banner.subtitle)}" />
+            </div>
+            <button class="btn-primary" onclick="saveLoyaltyAndBanner()">Save Loyalty & Banner</button>
+          </div>
+        `;
+      } else if (state.adminTab === "security") {
+        body = `
+          <div id="secFeedback"></div>
+          <div class="card-box">
+            <div style="font-weight:800;font-size:14px;color:var(--gold-bright);margin-bottom:8px;">Change 4-Digit Security PIN</div>
+            <div class="field"><label>Old 4-Digit PIN</label><input class="input" id="oldPinInput" type="password" maxlength="4" /></div>
+            <div class="field"><label>New 4-Digit PIN</label><input class="input" id="newPinInput" type="password" maxlength="4" /></div>
+            <button class="btn-primary" onclick="changeAdminPin()">Update PIN & Logout Other Sessions</button>
+          </div>
+
+          <div class="card-box">
+            <div style="font-weight:800;font-size:14px;color:var(--gold-bright);margin-bottom:8px;">Change Admin ID & Password</div>
+            <div class="field"><label>Old Admin ID</label><input class="input" id="oldIdInput" type="text" /></div>
+            <div class="field"><label>Old Password</label><input class="input" id="oldPassInput" type="password" /></div>
+            <div class="field"><label>New Admin ID</label><input class="input" id="newIdInput" type="text" /></div>
+            <div class="field"><label>New Password</label><input class="input" id="newPassInput" type="password" /></div>
+            <button class="btn-primary" onclick="changeAdminIdPassword()">Update ID & Password & Logout Other Sessions</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="admin-wrap">
+          <div class="ring-alert-bar ${activeRinging ? "active" : ""}">
+            <div>
+              <div style="font-weight:900;font-size:13px;color:#fca5a5;">🔔 NEW ORDER RINGING (${pendingCount} Pending)</div>
+              <div style="font-size:11px;color:var(--text);">Accept or Reject order below</div>
+            </div>
+            <button class="btn-secondary" onclick="muteCurrentRing()">Stop Ring</button>
+          </div>
+
+          <div style="display:flex;gap:8px;margin:10px 0;">
+            <button class="btn-secondary" style="flex:1;" onclick="playBeepTone()">🔊 Test Ring Sound</button>
+            <button class="btn-secondary" style="flex:1;" onclick="requestNotificationPermission()">🔔 Enable Alerts</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-label">Today's Orders</div><div class="stat-val">${todayOrders.length}</div></div>
+            <div class="stat-card"><div class="stat-label">Today's Revenue</div><div class="stat-val">₹${todayRev}</div></div>
+            <div class="stat-card"><div class="stat-label">Last 30 Days</div><div class="stat-val">₹${monthRev}</div></div>
+            <div class="stat-card"><div class="stat-label">Pending Alerts</div><div class="stat-val">${pendingCount}</div></div>
+          </div>
+
+          <div class="admin-tabs">
+            <button class="admin-tab ${state.adminTab === "orders" ? "active" : ""}" onclick="state.adminTab='orders';render();">Orders (${pendingCount})</button>
+            <button class="admin-tab ${state.adminTab === "inventory" ? "active" : ""}" onclick="state.adminTab='inventory';render();">Inventory</button>
+            <button class="admin-tab ${state.adminTab === "coupons" ? "active" : ""}" onclick="state.adminTab='coupons';render();">Coupons</button>
+            <button class="admin-tab ${state.adminTab === "loyalty" ? "active" : ""}" onclick="state.adminTab='loyalty';render();">Loyalty & Banner</button>
+            <button class="admin-tab ${state.adminTab === "security" ? "active" : ""}" onclick="state.adminTab='security';render();">Security</button>
+          </div>
+
+          ${body}
+        </div>
+      `;
+    }
+
+    function saveLoyaltyAndBanner() {
+      state.loyaltyPercent = Math.max(0, Math.min(100, Number(document.getElementById("loyPct")?.value || 0)));
+      state.banner.title = (document.getElementById("banTitle")?.value || "").trim() || state.banner.title;
+      state.banner.subtitle = (document.getElementById("banSub")?.value || "").trim() || state.banner.subtitle;
+      saveState();
+      render();
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeJs(str) {
+      return String(str ?? "").replace(/\/g, "\\").replace(/'/g, "\'");
+    }
+
+    render();
+  </script>
+</body>
+</html>
